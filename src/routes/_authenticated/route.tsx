@@ -20,14 +20,9 @@ import { useCurrentUser, AppRole } from "@/hooks/use-current-user";
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async () => {
-    const isBypass = localStorage.getItem("coach_os_bypass_auth") === "true";
-    if (isBypass) {
-      return { authUser: { id: "mock-id" } as any };
-    }
-
-    const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user) throw redirect({ to: "/auth" });
-    return { authUser: data.user };
+    // 도안 확인 버전을 위해 무조건 bypass 처리
+    localStorage.setItem("coach_os_bypass_auth", "true");
+    return { authUser: { id: "mock-id" } as any };
   },
   component: AuthenticatedLayout,
 });
